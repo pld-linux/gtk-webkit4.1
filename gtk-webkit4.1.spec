@@ -56,7 +56,7 @@ BuildRequires:	enchant2-devel >= 2
 # or libspiel-devel with -DUSE_SPIEL=ON
 BuildRequires:	flite-devel >= 2.2
 BuildRequires:	fontconfig-devel >= 2.13.0
-BuildRequires:	freetype-devel >= 1:2.9.0
+BuildRequires:	freetype-devel >= 1:2.10.2
 BuildRequires:	gettext-devel
 BuildRequires:	gettext-tools
 BuildRequires:	gi-docgen
@@ -127,7 +127,6 @@ BuildRequires:	wayland-devel >= 1.20
 BuildRequires:	wayland-egl-devel
 BuildRequires:	wayland-protocols >= 1.24
 %endif
-BuildRequires:	woff2-devel >= 1.0.2
 BuildRequires:	xdg-dbus-proxy
 BuildRequires:	xorg-lib-libICE-devel
 BuildRequires:	xorg-lib-libX11-devel
@@ -142,7 +141,7 @@ Requires:	at-spi2-core-libs%{?_isa} >= 2.5.3
 Requires:	atk%{?_isa} >= 1:2.16.0
 Requires:	cairo%{?_isa} >= 1.16.0
 Requires:	fontconfig-libs%{?_isa} >= 2.13.0
-Requires:	freetype%{?_isa} >= 1:2.9.0
+Requires:	freetype%{?_isa} >= 1:2.10.2
 Requires:	glib2%{?_isa} >= 1:2.70.0
 Requires:	gstreamer%{?_isa} >= 1.2.3
 Requires:	gstreamer-plugins-base%{?_isa} >= 1.2.3
@@ -156,14 +155,13 @@ Requires:	libxslt%{?_isa} >= 1.1.13
 Requires:	openjpeg2%{?_isa} >= 2.2.0
 Requires:	pango%{?_isa} >= 1:1.32.0
 Requires:	wayland%{?_isa} >= 1.20
-Requires:	woff2%{?_isa} >= 1.0.2
 %ifarch %{ix86}
 # requires SSE2 fp math
 Requires:	cpuinfo(sse2)
 %endif
 %{?with_introspection:Conflicts:	gir-repository < 0.6.5-7}
-# Source/JavaScriptCore/CMakeLists.txt /WTF_CPU_
-ExclusiveArch:	%{ix86} %{x8664} x32 %{arm} aarch64 hppa mips ppc ppc64 ppc64le s390 s390x sh4
+# Source/cmake/WebKitCommon.cmake /WTF_CPU_
+ExclusiveArch:	%{ix86} %{x8664} x32 %{arm} aarch64 loongarch64 mips mips64 ppc ppc64 ppc64le riscv64
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -210,7 +208,7 @@ Requires:	at-spi2-core-libs%{?_isa} >= 2.5.3
 Requires:	atk%{?_isa} >= 1:2.16.0
 Requires:	cairo%{?_isa} >= 1.16.0
 Requires:	fontconfig-libs%{?_isa} >= 2.13.0
-Requires:	freetype%{?_isa} >= 1:2.9.0
+Requires:	freetype%{?_isa} >= 1:2.10.2
 Requires:	glib2%{?_isa} >= 1:2.70.0
 Requires:	gstreamer%{?_isa} >= 1.2.3
 Requires:	gstreamer-plugins-base%{?_isa} >= 1.2.3
@@ -224,7 +222,6 @@ Requires:	libxslt%{?_isa} >= 1.1.13
 Requires:	openjpeg2%{?_isa} >= 2.2.0
 Requires:	pango%{?_isa} >= 1:1.32.0
 Requires:	wayland%{?_isa} >= 1.20
-Requires:	woff2%{?_isa} >= 1.0.2
 %ifarch %{ix86}
 # requires SSE2 fp math
 Requires:	cpuinfo(sse2)
@@ -295,7 +292,7 @@ for kind in %{?with_gtk3:gtk3} %{?with_gtk4:gtk4} ; do
 	$([ "$kind" != "gtk4" ] && echo -DUSE_GTK4=OFF) \
 	-DUSE_LIBBACKTRACE=OFF \
 	%{!?with_sysprof:-DUSE_SYSPROF_CAPTURE=OFF} \
-%ifarch %{x8664} aarch64 ppc64 ppc64le s390x
+%ifarch %{x8664} aarch64 loongarch64 mips64 ppc64 ppc64le riscv64
 	-DUSE_SYSTEM_MALLOC=OFF \
 %else
 	-DUSE_SYSTEM_MALLOC=ON \
